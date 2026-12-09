@@ -1,0 +1,42 @@
+name: GitHub Actions CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      APP_ENV: development
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Job Variable
+        run: echo "Environment is $APP_ENV"
+
+      - name: Use Repository Secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Repository secret is configured"
+          else
+            echo "Repository secret is missing"
+            exit 1
+          fi
+
+      - name: Create Build Artifact
+        run: |
+          mkdir -p build
+          echo "GitHub Actions CI Build Successful" > build/result.txt
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-build-artifact
+          path: build/
