@@ -28,3 +28,9 @@ collaboration, and repository management features.
 ## Conclusion
 This project demonstrates a basic GitHub collaboration
 workflow using issues, branches, pull requests, and merging.
+
+## GitHub Actions CI Testing
+
+This repository uses GitHub Actions for continuous integration.
+
+The CI workflow runs automatically when a pull request is created against the main branch.
